@@ -1,0 +1,698 @@
+/* ===================================================================
+   JOYEUX NOËL — Feuille de style
+   -------------------------------------------------------------------
+   Palette :
+     --night     : #141b2e  (ciel de nuit, fond principal)
+     --night-2   : #1d2a45  (dégradé du fond)
+     --gold      : #d7a94f  (accent chaleureux : chiffres, bouton)
+     --gold-soft : #f1d9a0  (texte doré clair)
+     --pine      : #335c4c  (vert sapin, détails cadeau)
+     --snow      : #f6f3ec  (texte clair / neige)
+   Typo :
+     --font-display : 'Cormorant Garamond' (titres, élégante, sert de
+                        "ruban" visuel sur toute la page)
+     --font-body    : 'Quicksand' (texte courant, douce et ronde)
+   =================================================================== */
+
+:root {
+  --night: #141b2e;
+  --night-2: #1d2a45;
+  --gold: #d7a94f;
+  --gold-soft: #f1d9a0;
+  --pine: #335c4c;
+  --snow: #f6f3ec;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--snow);
+  background: radial-gradient(ellipse at top, var(--night-2), var(--night) 70%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================== NEIGE DE FOND ===================== */
+
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===================== CIEL : ÉTOILES ===================== */
+
+.stars-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--snow);
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px rgba(246, 243, 236, 0.8);
+  animation: star-twinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ===================== TRAÎNEAU DU PÈRE NOËL ===================== */
+
+.santa-sleigh {
+  position: fixed;
+  top: 8%;
+  left: -15%;
+  z-index: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+  animation: sleigh-fly 26s linear infinite;
+  animation-delay: 4s;
+}
+
+@keyframes sleigh-fly {
+  0% { transform: translateX(0) translateY(0); opacity: 0; }
+  4% { opacity: 1; }
+  48% { transform: translateX(130vw) translateY(-18px); opacity: 1; }
+  52% { opacity: 0; }
+  100% { transform: translateX(130vw) translateY(-18px); opacity: 0; }
+}
+
+/* ===================== SAPIN DE NOËL ===================== */
+
+.decor {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.decor.decor-hidden {
+  opacity: 0;
+}
+
+.tree {
+  bottom: 0;
+  left: clamp(0.5rem, 4vw, 3rem);
+  width: 140px;
+  height: 200px;
+}
+
+.tree-tier {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 55px solid transparent;
+  border-right: 55px solid transparent;
+  border-bottom: 60px solid var(--pine);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.tree-tier-1 { bottom: 150px; border-left-width: 30px; border-right-width: 30px; border-bottom-width: 42px; }
+.tree-tier-2 { bottom: 105px; border-left-width: 42px; border-right-width: 42px; border-bottom-width: 52px; }
+.tree-tier-3 { bottom: 55px; border-left-width: 55px; border-right-width: 55px; border-bottom-width: 62px; }
+
+/* petites boules de décoration sur chaque étage du sapin */
+.tree-tier span {
+  position: absolute;
+  top: 60%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px 1px rgba(215, 169, 79, 0.7);
+  animation: ornament-glow 2.4s ease-in-out infinite;
+}
+
+.tree-tier span:first-child { left: -20px; animation-delay: 0.3s; }
+.tree-tier span:last-child { left: 10px; background: #c84d4d; box-shadow: 0 0 6px 1px rgba(200, 77, 77, 0.7); animation-delay: 1s; }
+ 
+@keyframes ornament-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  height: 55px;
+  background: #4a3327;
+  transform: translateX(-50%);
+}
+
+.tree-star {
+  position: absolute;
+  bottom: 187px;
+  left: 43%;
+  width: 20px;
+  height: 20px;
+  background: var(--gold);
+  transform: translateX(-50%) rotate(35deg);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: ornament-glow 2.4s ease-in-out infinite;
+}
+
+/* ===================== BONHOMME DE NEIGE ===================== */
+
+.snowman {
+  bottom: 0;
+  right: clamp(0.5rem, 4vw, 3rem);
+  width: 110px;
+  height: 170px;
+}
+
+.snowman-head,
+.snowman-body::before,
+.snowman-body::after {
+  background: var(--snow);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.snowman-head {
+  bottom: 120px;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translateX(-50%);
+  box-shadow: inset -6px -6px 10px rgb(250, 249, 249);
+}
+
+.snowman-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 90px;
+  height: 120px;
+  transform: translateX(-50%);
+}
+
+.snowman-body::before {
+  content: '';
+  bottom: 0;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  transform: translateX(-50%);
+  box-shadow: inset -8px -8px 14px rgb(238, 233, 233);
+}
+
+.snowman-body::after {
+  content: '';
+  bottom: 70px;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  transform: translateX(-50%);
+  box-shadow: inset -7px -7px 12px rgb(255, 255, 255);
+}
+
+.snowman-button {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--night);
+  transform: translateX(-50%);
+}
+
+.snowman-button:nth-child(1) { bottom: 108px; }
+.snowman-button:nth-child(2) { bottom: 92px; }
+.snowman-button:nth-child(3) { bottom: 76px; }
+
+.snowman-eye {
+  position: absolute;
+  top: 14px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--night);
+}
+
+.snowman-eye-l { left: 14px; }
+.snowman-eye-r { right: 14px; }
+
+.snowman-nose {
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 12px solid #d9772e;
+  transform: translateX(-20%);
+}
+
+.snowman-hat-top {
+  position: absolute;
+  bottom: 158px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  background: var(--night-2);
+  border: 1px solid rgba(200, 143, 29, 0.4);
+  border-radius: 3px 3px 0 0;
+  transform: translateX(-50%);
+}
+
+.snowman-hat-brim {
+  position: absolute;
+  bottom: 160px;
+  left: 50%;
+  width: 50px;
+  height: 7px;
+  background: var(--night-2);
+  border-radius: 3px;
+  transform: translateX(-50%);
+}
+
+.snowman-arm {
+  position: absolute;
+  bottom: 110px;
+  width: 30px;
+  height: 3px;
+  background: #4a3327;
+  border-radius: 2px;
+}
+
+.snowman-arm-l { left: -4px; transform: rotate(25deg); }
+.snowman-arm-r { right: -4px; transform: rotate(-25deg); }
+
+/* Décor allégé sur petits écrans pour ne pas gêner la lecture */
+@media (max-width: 640px) {
+  .tree, .snowman {
+    transform: scale(0.65);
+  }
+  .tree { left: -0.5rem; transform-origin: bottom left; }
+  .snowman { right: -0.5rem; transform-origin: bottom right; }
+}
+
+/* ===================== STRUCTURE GÉNÉRALE DES ÉCRANS ===================== */
+
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6vh 1.5rem;
+  gap: 1.1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.eyebrow-text {
+  color: var(--gold-soft);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.title-script {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.15;
+  max-width: 18ch;
+}
+
+.countdown-footer {
+  color: var(--gold-soft);
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* ===================== ÉTAPE 1 : COMPTE À REBOURS ===================== */
+
+.countdown {
+  display: flex;
+  gap: clamp(0.8rem, 3vw, 2.2rem);
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.5rem;
+}
+
+.countdown-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  color: var(--gold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.25s ease;
+}
+
+/* petite pulsation à chaque changement de seconde */
+.countdown-number.tick {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.countdown-label {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--snow);
+  opacity: 0.7;
+}
+
+/* ===================== ÉTAPE 2 : LE CADEAU ===================== */
+
+.gift-wrapper {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  margin: 1.5rem 0;
+}
+
+.gift-box {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 180px;
+  height: 160px;
+}
+
+.gift-box:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 6px;
+}
+
+/* Flash lumineux au centre du cadeau, déclenché à l'ouverture */
+.light-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 217, 160, 0.95) 0%, rgba(215, 169, 79, 0.5) 40%, rgba(215, 169, 79, 0) 72%);
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.light-burst.burst {
+  animation: light-burst-pop 0.9s ease-out forwards;
+}
+
+@keyframes light-burst-pop {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+  60% { transform: translate(-50%, -50%) scale(9); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(13); opacity: 0; }
+}
+
+.gift-box-body {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 65%;
+  background: var(--pine);
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.4s ease 0.35s, transform 0.4s ease 0.35s;
+}
+
+/* Les deux pans de la boîte, qui s'écartent lors de l'ouverture */
+.gift-box-side {
+  position: absolute;
+  bottom: 0;
+  width: 42%;
+  height: 65%;
+  background: #2b4b3e;
+  border-radius: 6px;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s, opacity 0.6s ease 0.1s;
+}
+
+.gift-box-side-l { left: 6%; transform-origin: right center; }
+.gift-box-side-r { right: 6%; transform-origin: left center; }
+
+.gift-lid {
+  position: absolute;
+  top: 28%;
+  left: 2%;
+  width: 96%;
+  height: 22%;
+  background: #2a4a3d;
+  border-radius: 6px;
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 14%;
+  height: 65%;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 28%;
+  left: 2%;
+  width: 96%;
+  height: 7%;
+  background: var(--gold);
+  z-index: 3;
+}
+
+.gift-bow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 46px;
+  height: 28px;
+  transform: translateX(-50%);
+  background: var(--gold);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  clip-path: polygon(50% 40%, 0 0, 0 100%, 50% 60%, 100% 100%, 100% 0);
+  z-index: 4;
+}
+
+/* léger mouvement d'invitation au clic */
+.gift-box:not(.opened):not(.shaking) {
+  animation: gift-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes gift-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Petit tremblement d'anticipation juste avant l'ouverture */
+.gift-box.shaking {
+  animation: gift-shake 0.5s ease-in-out;
+}
+
+@keyframes gift-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(3deg); }
+}
+
+/* État "ouvert" : le couvercle s'envole, les pans s'écartent, le centre
+   s'efface dans un flash de lumière (voir .light-burst) */
+.gift-box.opened {
+  animation: none;
+}
+
+.gift-box.opened .gift-lid {
+  transform: translate(-6px, -120px) rotate(-200deg);
+}
+
+.gift-box.opened .gift-box-side-l {
+  transform: translateX(-70px) rotate(-18deg);
+  opacity: 0;
+}
+
+.gift-box.opened .gift-box-side-r {
+  transform: translateX(70px) rotate(18deg);
+  opacity: 0;
+}
+
+.gift-box.opened .gift-box-body,
+.gift-box.opened .gift-ribbon-v,
+.gift-box.opened .gift-ribbon-h,
+.gift-box.opened .gift-bow {
+  transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.gift-hint {
+  animation: hint-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ===================== CONFETTIS (à l'ouverture du cadeau) ===================== */
+
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -5%;
+  width: 8px;
+  height: 14px;
+  opacity: 0.95;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(540deg); opacity: 0.9; }
+}
+
+/* ===================== ÉTAPE 3 : LA RÉVÉLATION ===================== */
+
+#reveal-screen {
+  align-items: center;
+  padding-top: 8vh;
+  padding-bottom: 8vh;
+}
+
+.reveal-content {
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  animation: reveal-fade-up 1s ease both;
+}
+
+@keyframes reveal-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-title {
+  color: var(--gold-soft);
+}
+
+.reveal-intro {
+  max-width: 48ch;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.6rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.memory-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(215, 169, 79, 0.25);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: left;
+}
+
+.memory-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--night-2); /* visible tant que la vraie photo n'est pas ajoutée */
+}
+
+.memory-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.final-message {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+  color: var(--gold-soft);
+  max-width: 32ch;
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 420px) {
+  .countdown {
+    gap: 0.7rem;
+  }
+  .countdown-unit {
+    min-width: 3.8rem;
+  }
+}

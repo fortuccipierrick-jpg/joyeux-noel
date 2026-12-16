@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joyeux Noël 🎄</title>
+
+  <!-- Polices Google Fonts : une serif élégante pour les titres, une sans-serif douce pour le texte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fond animé de neige, visible sur tout le site -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Ciel étoilé, généré en JS (positions aléatoires) -->
+  <div id="stars-container" class="stars-container" aria-hidden="true"></div>
+
+  <!-- Traîneau du Père Noël, traverse le ciel de temps en temps -->
+  <div class="santa-sleigh" aria-hidden="true">🦌🛷🎅</div>
+
+  <!-- Décor fixe : sapin et bonhomme de neige, visibles pendant l'attente du cadeau -->
+  <div class="decor tree" aria-hidden="true">
+    <div class="tree-star"></div>
+    <div class="tree-tier tree-tier-1"><span></span><span></span></div>
+    <div class="tree-tier tree-tier-2"><span></span><span></span></div>
+    <div class="tree-tier tree-tier-3"><span></span><span></span></div>
+    <div class="tree-trunk"></div>
+  </div>
+
+  <div class="decor snowman" aria-hidden="true">
+    <div class="snowman-hat-top"></div>
+    <div class="snowman-hat-brim"></div>
+    <div class="snowman-head">
+      <span class="snowman-eye snowman-eye-l"></span>
+      <span class="snowman-eye snowman-eye-r"></span>
+      <span class="snowman-nose"></span>
+    </div>
+    <div class="snowman-body">
+      <span class="snowman-button"></span>
+      <span class="snowman-button"></span>
+      <span class="snowman-button"></span>
+    </div>
+    <div class="snowman-arm snowman-arm-l"></div>
+    <div class="snowman-arm snowman-arm-r"></div>
+  </div>
+
+  <!-- Confettis lors de l'ouverture du cadeau, généré en JS -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- ===================== ÉTAPE 1 : LE COMPTE À REBOURS ===================== -->
+  <section id="countdown-screen" class="screen">
+    <p class="eyebrow-text">En attendant le 25 décembre</p>
+    <h1 class="title-script">Un petit quelque chose t'attend</h1>
+
+    <div class="countdown" id="countdown">
+      <div class="countdown-unit">
+        <span class="countdown-number" id="days">00</span>
+        <span class="countdown-label">jours</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="hours">00</span>
+        <span class="countdown-label">heures</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="minutes">00</span>
+        <span class="countdown-label">minutes</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="seconds">00</span>
+        <span class="countdown-label">secondes</span>
+      </div>
+    </div>
+
+    <p class="countdown-footer">Reviens le jour J, ton cadeau t'attendra ici 🎁</p>
+  </section>
+
+  <!-- ===================== ÉTAPE 2 : LE CADEAU À OUVRIR ===================== -->
+  <!-- Caché tant que le compte à rebours n'est pas à zéro -->
+  <section id="gift-screen" class="screen hidden">
+    <p class="eyebrow-text">Joyeux Noël</p>
+    <h1 class="title-script">Il est là...</h1>
+
+    <div class="gift-wrapper">
+      <div class="light-burst" id="light-burst" aria-hidden="true"></div>
+
+      <button id="gift-box" class="gift-box" aria-label="Ouvrir le cadeau">
+        <div class="gift-lid"></div>
+        <div class="gift-box-side gift-box-side-l"></div>
+        <div class="gift-box-side gift-box-side-r"></div>
+        <div class="gift-box-body"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow"></div>
+      </button>
+    </div>
+
+    <p class="countdown-footer gift-hint">Clique sur le cadeau</p>
+  </section>
+
+  <!-- ===================== ÉTAPE 3 : LA RÉVÉLATION ===================== -->
+  <!-- Caché jusqu'à l'ouverture du cadeau -->
+  <section id="reveal-screen" class="screen hidden">
+    <div class="reveal-content">
+
+      <h1 class="title-script reveal-title">Pour toi, mon amour</h1>
+      <p class="reveal-intro">
+        Chaque photo ici raconte un petit morceau de nous.
+        Remplace-les par vos propres souvenirs avant de lui envoyer le site 💛
+      </p>
+
+      <!-- Chaque "memory-card" = 1 photo + 1 texte. Duplique ce bloc pour en ajouter. -->
+      <div class="memories-grid">
+
+        <article class="memory-card">
+          <img src="images/photo1.jpg" alt="Souvenir 1" class="memory-photo">
+          <p class="memory-text">
+            Le jour où tout a commencé, je ne savais pas encore à quel point
+            cette journée allait tout changer.
+          </p>
+        </article>
+
+        <article class="memory-card">
+          <img src="images/photo2.jpg" alt="Souvenir 2" class="memory-photo">
+          <p class="memory-text">
+            Ce voyage, ces fous rires, cette lumière sur ton visage —
+            un souvenir que je garde précieusement.
+          </p>
+        </article>
+
+        <article class="memory-card">
+          <img src="images/photo3.jpg" alt="Souvenir 3" class="memory-photo">
+          <p class="memory-text">
+            Un simple moment du quotidien, mais avec toi,
+            même l'ordinaire devient précieux.
+          </p>
+        </article>
+
+        <article class="memory-card">
+          <img src="images/photo4.jpg" alt="Souvenir 4" class="memory-photo">
+          <p class="memory-text">
+            Cette fois où on a ri aux larmes pour une raison
+            qu'on ne se rappelle même plus.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="final-message">
+        Joyeux Noël ma puce. Merci d'être toi, merci d'être là.
+        Je t'aime. 🎄❤️
+      </p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
